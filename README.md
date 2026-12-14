@@ -29,7 +29,7 @@ An open dataset containing:
 
 ## 📁 Notebook Structure
 
-### `01_load_data_to_table`  
+### `01_ingest_raw_data_from_volume`  
 🔹 **Purpose:** Load CSV files into Delta tables on Databricks  
 🔹 **Action:**
 - Read CSVs from `DBFS Volumes`
@@ -38,7 +38,7 @@ An open dataset containing:
 
 ---
 
-### `02_customer_state_analysis`  
+### `02_customer_data_analysis`  
 🔹 **Purpose:** Analyze customer distribution by state  
 🔹 **Focus:**
 - Join `customers` and `orders` tables
@@ -48,7 +48,7 @@ An open dataset containing:
 
 ---
 
-### `03_customer_payment_analysis`  
+### `03_transform_customer_payments`  
 🔹 **Purpose:** Calculate spending behavior per customer  
 🔹 **Focus:**
 - Join `customers`, `orders`, and `order_items` tables
@@ -56,7 +56,7 @@ An open dataset containing:
 - Calculate:
   - `order_count`: Number of unique orders per customer
   - `total_spent`: Total amount spent by each customer
-  - `avg_order_value`: Average amount spent per order
+  - `avg_order_value`: average item price across the customer's order items (the column name is kept from the notebook; it is not total spent ÷ orders)
 - Save result to: `puttaradol.runtest.customer_summary_payments`
 
 ---
@@ -66,15 +66,15 @@ An open dataset containing:
 🔹 **Source Table:** `puttaradol.runtest.customer_summary_payments`
 
 🔹 **Charts:**
-- **Bar Chart**: Total spent per customer
-- **Bar Chart**: Average order value (AOV)
-- **Bar Chart**: Order count per customer
+- **Histogram**: Total spent per customer
+- **Histogram**: Average item price per customer (`avg_order_value`)
+- **Count plot**: Order count per customer
 
-🔹 **Tools:** `pandas`, `matplotlib`
+🔹 **Tools:** `pandas`, `matplotlib`, `seaborn`
   
 ---
 
-### `05_customer_segmentation`  
+### `05_behavior_segmentation`  
 🔹 **Purpose:** Classify customers into segments based on their total spending  
 🔹 **Source Table:** `puttaradol.runtest.customer_summary_payments`  
 🔹 **Logic:**
@@ -94,7 +94,7 @@ An open dataset containing:
 
 - Databricks (PySpark, SQL, Delta Lake, DBFS)
 - Kaggle Olist Dataset
-- matplotlib
+- matplotlib, seaborn
 - GitHub for documentation
 
 ---
